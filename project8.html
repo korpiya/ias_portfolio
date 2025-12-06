@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Project 8 - Cross-Site Scripting (CWE-79)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root{--nav:#2c2c2c;--bg:#f3f3f3;--card:#fff;--text:#222;--muted:#666;--accent:#4da3ff}
+        *{box-sizing:border-box}
+        body{font-family:Arial;margin:0;background:var(--bg);color:var(--text)}
+        header{background:var(--nav);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+        header a{color:#fff;text-decoration:none}
+        .content{max-width:900px;margin:32px auto;background:var(--card);padding:28px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+        h1{color:var(--accent);margin-top:0}
+        ul{margin-left:18px}
+        p{line-height:1.6}
+        code{background:#f1f1f1;padding:3px 6px;border-radius:4px}
+    </style>
+</head>
+<body>
+<header>
+    <h2>Project 8: Cross-Site Scripting (CWE-79)</h2>
+    <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main class="content">
+    <h1>Cross-Site Scripting (CWE-79)</h1>
+
+    <h2>Core Concept</h2>
+    <p><strong>CWE-79</strong> refers to improper neutralization of input during page generation, commonly called Cross-Site Scripting (XSS). It allows attackers to inject scripts that run in victims' browsers.</p>
+
+    <h2>Mechanism</h2>
+    <ul>
+        <li>Untrusted data enters a web app (requests, forms).</li>
+        <li>The app generates pages containing that data without sanitizing executable content.</li>
+        <li>When users view the page, the malicious script executes in the site's origin.</li>
+    </ul>
+
+    <h2>Types of XSS</h2>
+    <ul>
+        <li><strong>Reflected XSS (Non-Persistent)</strong> — payload in URL or request is immediately reflected back.</li>
+        <li><strong>Stored XSS (Persistent)</strong> — payload stored on server (DB, comments) and served to many users.</li>
+        <li><strong>DOM-Based XSS</strong> — client-side script modifies DOM using untrusted data.</li>
+        <li><strong>Universal XSS (uXSS)</strong> — exploits browser or extension bugs.</li>
+        <li><strong>Self-XSS</strong> — social-engineering trick to make users run code in their console.</li>
+    </ul>
+
+    <h2>Attack Consequences</h2>
+    <ul>
+        <li>Session hijacking (cookie theft)</li>
+        <li>Data theft</li>
+        <li>Website defacement</li>
+        <li>Malware distribution</li>
+        <li>Account takeover and phishing</li>
+    </ul>
+</main>
+</body>
+</html>

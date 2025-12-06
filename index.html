@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f4f4f4;
+        }
+
+        /* NAVBAR */
+        nav {
+            background: #333;
+            color: white;
+            padding: 15px 40px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        nav a {
+            color: white;
+            margin-left: 20px;
+            text-decoration: none;
+        }
+
+        nav a:hover {
+            text-decoration: underline;
+        }
+
+        .nav-right {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .nav-img {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid white;
+            cursor: pointer;
+        }
+
+
+        /* SECTION STYLES */
+        section {
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        h2 {
+            margin-bottom: 15px;
+        }
+
+        /* PROJECTS GRID */
+        .projects-container {
+            width: 80%;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .project-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+            transition: 0.2s;
+        }
+
+        .project-card:hover {
+            transform: translateY(-4px);
+        }
+
+        .project-card a {
+            text-decoration: none;
+            color: black;
+        }
+
+        /* CONTACT FORM */
+        .contact-box {
+            background: white;
+            width: 45%;
+            margin: auto;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+            text-align: left;
+        }
+
+        .contact-box input,
+        .contact-box textarea {
+            width: 100%;
+            padding: 12px;
+            margin-top: 10px;
+            border-radius: 8px;
+            border: 1px solid #ccc;
+            font-size: 15px;
+        }
+
+        .contact-box button {
+            margin-top: 15px;
+            width: 100%;
+            padding: 12px;
+            background: #333;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .contact-box button:hover {
+            background: #555;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #333;
+            color: white;
+            text-align: center;
+            padding: 15px;
+            margin-top: 40px;
+        }
+    </style>
+
+</head>
+<body>
+
+    <!-- NAVBAR -->
+    <nav>
+    <h2>My Portfolio</h2>
+
+    <div class="nav-right">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+
+        <!-- PROFILE IMAGE -->
+        <img src="pic.jpeg" alt="Profile" class="nav-img">
+    </div>
+</nav>
+
+
+    <!-- ABOUT SECTION -->
+    <section id="about">
+        <h2>About Me</h2>
+        <p>Hello! My name is Earl Angel Balondo. I am a web developer. This is my basic
+            portfolio made to make my reviewing and studies easier.
+        </p>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <h2>My Projects</h2>
+
+        <div class="projects-container">
+
+            <div class="project-card">
+                <a href="project1.html">
+                    <h3>Project 1</h3>
+                    <p>IT Security Overview</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project2.html">
+                    <h3>Project 2</h3>
+                    <p>Responsive Portfolio</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project3.html">
+                    <h3>Project 3</h3>
+                    <p>Interactive Quiz App</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project4.html">
+                    <h3>Project 4</h3>
+                    <p>Cloud & Virtualization Fundamentals</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project5.html">
+                    <h3>Project 5</h3>
+                    <p>Task Manager</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project6.html">
+                    <h3>Project 6</h3>
+                    <p>Blog Template</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project7.html">
+                    <h3>Project 7</h3>
+                    <p>E-commerce Layout</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project8.html">
+                    <h3>Project 8</h3>
+                    <p>Photo Gallery</p>
+                </a>
+            </div>
+
+            <div class="project-card">
+                <a href="project9.html">
+                    <h3>Project 9</h3>
+                    <p>Calculator App</p>
+                </a>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <h2>Contact Me</h2>
+
+        <div class="contact-box">
+            <form action="#" method="POST">
+                <label>Name</label>
+                <input type="text" name="name" required>
+
+                <label>Email</label>
+                <input type="email" name="email" required>
+
+                <label>Message</label>
+                <textarea name="message" rows="5" required></textarea>
+
+                <button type="submit">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2025 My Portfolio | All Rights Reserved</p>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Project 7 - SQL Injection (CWE-89)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root{--nav:#2c2c2c;--bg:#f3f3f3;--card:#fff;--text:#222;--muted:#666;--accent:#4da3ff}
+        *{box-sizing:border-box}
+        body{font-family:Arial;margin:0;background:var(--bg);color:var(--text)}
+        header{background:var(--nav);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+        header a{color:#fff;text-decoration:none}
+        .content{max-width:900px;margin:32px auto;background:var(--card);padding:28px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+        h1{color:var(--accent);margin-top:0}
+        p,li{line-height:1.6}
+        code{background:#f1f1f1;padding:3px 6px;border-radius:4px}
+    </style>
+</head>
+<body>
+<header>
+    <h2>Project 7: SQL Injection (CWE-89)</h2>
+    <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main class="content">
+    <h1>SQL Injection (CWE-89)</h1>
+
+    <h2>Core Concept</h2>
+    <p><strong>SQL Injection</strong> occurs when an application builds SQL commands using external input without neutralizing special characters, allowing attackers to inject SQL into queries.</p>
+
+    <h2>The Mechanism</h2>
+    <p>Vulnerability arises from string concatenation when user input contains special SQL characters (quotes, semicolons, dashes) that alter query structure.</p>
+
+    <h2>Classic Attack: Login Bypass</h2>
+    <p>An attacker can input <code>' OR '1'='1</code> to alter a login query and bypass authentication.</p>
+
+    <h2>Consequences</h2>
+    <ul>
+        <li>Data breaches — theft of credentials and personal information</li>
+        <li>Data loss/corruption — modification or deletion of records</li>
+        <li>Loss of accountability — untraceable malicious actions</li>
+        <li>Denial of Service — database overload</li>
+        <li>Full system compromise — control of DB or web servers</li>
+    </ul>
+
+    <h2>Prevention Techniques</h2>
+    <ol>
+        <li><strong>Prepared Statements (Parameterized Queries)</strong> — strongest defense; treat input as data, not code.</li>
+        <li><strong>Input Validation</strong> — whitelist acceptable formats and characters.</li>
+        <li><strong>Stored Procedures</strong> — use safely; avoid dynamic SQL with unvalidated input.</li>
+        <li><strong>Input Escaping</strong> — use cautiously as a fallback; database-specific and error-prone.</li>
+    </ol>
+
+    <h2>Key Principle</h2>
+    <p>Treat all user-supplied input as potentially hostile. Prefer parameterized queries for database operations.</p>
+</main>
+</body>
+</html>

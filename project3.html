@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Project 3 - Encryption Fundamentals</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root{--nav:#2c2c2c;--bg:#f3f3f3;--card:#fff;--text:#222;--muted:#666;--accent:#4da3ff}
+        *{box-sizing:border-box}
+        body{font-family:Arial;margin:0;background:var(--bg);color:var(--text)}
+        header{background:var(--nav);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+        header a{color:#fff;text-decoration:none}
+        .content{max-width:900px;margin:32px auto;background:var(--card);padding:28px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+        h1{color:var(--accent);margin-top:0}
+        ul{margin-left:18px}
+        p{line-height:1.6}
+    </style>
+</head>
+<body>
+<header>
+    <h2>Project 3: Encryption Fundamentals</h2>
+    <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main class="content">
+    <h1>Encryption Fundamentals</h1>
+
+    <h2>Key Concepts Covered</h2>
+    <ul>
+        <li>Principles of Cryptography: encryption, authentication, integrity, and non-repudiation.</li>
+        <li>Cryptographic tools: hash functions, symmetric and asymmetric ciphers.</li>
+        <li>Key exchange algorithms, especially Diffie–Hellman.</li>
+        <li>Interaction of cryptography with the Internet.</li>
+        <li>Differences between end-to-end encryption versus transport encryption.</li>
+        <li>Role and purpose of Certificate Authorities, Trusted Root CAs, and X.509 digital certificates.</li>
+    </ul>
+
+    <h2>Principles of Cryptography</h2>
+    <ul>
+        <li>Encryption ensures confidentiality.</li>
+        <li>Authentication confirms identity.</li>
+        <li>Integrity guarantees data is unaltered.</li>
+        <li>Non-repudiation prevents denial of actions.</li>
+    </ul>
+
+    <h2>Hash Functions</h2>
+    <p>One-way functions that produce fixed-size hashes from data to verify integrity.</p>
+
+    <h2>Ciphers and Key Types</h2>
+    <ul>
+        <li>Symmetric encryption uses one session key.</li>
+        <li>Asymmetric encryption uses a public and private key pair.</li>
+    </ul>
+
+    <h2>Key Exchange</h2>
+    <ul>
+        <li>Both parties select private keys and compute public keys.</li>
+        <li>Public keys are exchanged, and a shared secret key is derived, never transmitted.</li>
+        <li>Enables secure symmetric key communication over insecure channels.</li>
+    </ul>
+
+    <h2>Asymmetric Algorithms</h2>
+    <p>RSA, DSA, ECDSA.</p>
+
+    <h2>Symmetric Algorithms</h2>
+    <p>DES, IDEA, AES, 3DES, RC4, RC5, RC6.</p>
+
+    <h2>Encryption on the Internet</h2>
+    <ul>
+        <li>End-to-end encryption protects data between communicating parties directly.</li>
+        <li>Transport encryption encrypts data over a single communication link.</li>
+    </ul>
+
+    <h2>Certificate Authorities and Digital Certificates</h2>
+    <ul>
+        <li>CAs issue certificates to verify identity and public keys.</li>
+        <li>Trusted Root CAs anchor trust chains.</li>
+        <li>X.509 certificates provide website identity and enable SSL/TLS encryption.</li>
+    </ul>
+</main>
+</body>
+</html>

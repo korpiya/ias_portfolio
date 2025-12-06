@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Project 6 - OS Command Injection (CWE-78)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root{--nav:#2c2c2c;--bg:#f3f3f3;--card:#fff;--text:#222;--muted:#666;--accent:#4da3ff}
+        *{box-sizing:border-box}
+        body{font-family:Arial;margin:0;background:var(--bg);color:var(--text)}
+        header{background:var(--nav);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+        header a{color:#fff;text-decoration:none}
+        .content{max-width:900px;margin:32px auto;background:var(--card);padding:28px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+        h1{color:var(--accent);margin-top:0}
+        ul{margin-left:18px}
+        p{line-height:1.6}
+        code{background:#f1f1f1;padding:3px 6px;border-radius:4px;color:#c7254e}
+    </style>
+</head>
+<body>
+<header>
+    <h2>Project 6: OS Command Injection (CWE-78)</h2>
+    <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main class="content">
+    <h1>OS Command Injection (CWE-78)</h1>
+
+    <p><strong>Definition:</strong> OS Command Injection is a vulnerability where attackers execute arbitrary commands on a host OS via a vulnerable application that passes unsafe user input to a system shell.</p>
+
+    <h2>Core Concept</h2>
+    <p>Command injection exploits applications that incorporate untrusted external input (forms, cookies, HTTP headers) into system commands without proper sanitization.</p>
+
+    <h2>Two Main Attack Variants</h2>
+    <ul>
+        <li><strong>Argument Injection:</strong> The app executes a specific program but uses attacker input as arguments.</li>
+        <li><strong>Command Injection:</strong> Attackers supply input that fully determines which program runs and what commands execute.</li>
+    </ul>
+
+    <h2>Why It's Dangerous</h2>
+    <p>The vulnerability enables arbitrary OS commands, especially dangerous when apps run with elevated privileges (e.g., setuid root), potentially leading to full system compromise.</p>
+
+    <h2>Vulnerable Code Patterns</h2>
+    <p>Examples include PHP concatenating input into commands (<code>exec('ping -c 4 ' . $host)</code>), Python using <code>os.system()</code> with raw input, and C programs using <code>system()</code> with unvalidated environment variables.</p>
+
+    <h2>Primary Mitigation Strategies</h2>
+    <ul>
+        <li><strong>Output Encoding & Escaping:</strong> Properly quote arguments and escape special characters. Prefer allowlists for input.</li>
+        <li><strong>Parameterization:</strong> Use structured APIs that separate data from commands.</li>
+        <li><strong>Safe Functions:</strong> Use functions that avoid invoking a shell or accept argument arrays.</li>
+    </ul>
+
+    <h2>Defense-in-Depth</h2>
+    <ul>
+        <li><strong>Input Validation:</strong> Accept-known-good allowlists (length, type, range, syntax).</li>
+        <li><strong>Attack Surface Reduction:</strong> Keep sensitive values server-side.</li>
+        <li><strong>Enforcement by Conversion:</strong> Map safe inputs (IDs) to resources instead of using raw paths.</li>
+    </ul>
+</main>
+</body>
+</html>

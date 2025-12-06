@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Project 9 - Path Traversal (CWE-35)</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <style>
+        :root{--nav:#2c2c2c;--bg:#f3f3f3;--card:#fff;--text:#222;--muted:#666;--accent:#4da3ff}
+        *{box-sizing:border-box}
+        body{font-family:Arial;margin:0;background:var(--bg);color:var(--text)}
+        header{background:var(--nav);color:#fff;padding:14px 28px;display:flex;align-items:center;justify-content:space-between}
+        header a{color:#fff;text-decoration:none}
+        .content{max-width:900px;margin:32px auto;background:var(--card);padding:28px;border-radius:10px;box-shadow:0 3px 10px rgba(0,0,0,0.06)}
+        h1{color:var(--accent);margin-top:0}
+        ul{margin-left:18px}
+        p{line-height:1.6}
+    </style>
+</head>
+<body>
+<header>
+    <h2>Project 9: Path Traversal (CWE-35)</h2>
+    <a href="index.html">← Back to Portfolio</a>
+</header>
+
+<main class="content">
+    <h1>Path Traversal (CWE-35)</h1>
+
+    <h2>Core Concept</h2>
+    <p>Path traversal (directory traversal) allows attackers to access files and directories outside the intended directory by using sequences like <code>../</code> to navigate the filesystem.</p>
+
+    <h2>Attack Mechanisms</h2>
+    <p>Attackers insert malicious traversal sequences into user input used to construct file paths:</p>
+    <ul>
+        <li>Simple dot-dot-slash (<code>../</code>)</li>
+        <li>Path separator variations</li>
+        <li>Percent-encoding, double-encoding, Unicode encoding</li>
+        <li>NULL bytes, mangled paths</li>
+    </ul>
+
+    <h2>Consequences</h2>
+    <ul>
+        <li>Unauthorized access to sensitive files (configs, passwords, source code)</li>
+        <li>Modification or deletion of files causing outages/data loss</li>
+        <li>Further system compromise using retrieved info</li>
+    </ul>
+
+    <h2>Prevention Strategies</h2>
+    <ul>
+        <li>Input validation — accept-known-good allowlists.</li>
+        <li>Access control — avoid using raw user input in file paths.</li>
+        <li>Path normalization — use built-in functions to resolve and sanitize paths.</li>
+        <li>Least privilege and execution isolation.</li>
+    </ul>
+
+    <h2>Testing Tools</h2>
+    <ul>
+        <li>Burp Suite</li>
+        <li>OWASP ZAP</li>
+        <li>Nikto</li>
+        <li>DotDotPwn</li>
+        <li>Metasploit</li>
+        <li>DirBuster</li>
+    </ul>
+</main>
+</body>
+</html>
